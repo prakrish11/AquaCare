@@ -8,18 +8,16 @@ include './../helpers/connection.php';
 // encrypt the password
 // insert data into database
 
-
-
+try 
+{
 
 if (
     isset(
     $_POST['email'],
     $_POST['password'],
     $_POST['full_name']
-)
+    )
 ) {
-
-
 
 
     $email = $_POST['email'];
@@ -85,3 +83,6 @@ if (
     ]);
     die();
 }
+
+}catch(Exception $e)
+{}
