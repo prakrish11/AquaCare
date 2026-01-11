@@ -1,23 +1,17 @@
 <?php
 
-include './../helpers/connection.php';
+include '../helpers/connection.php';
 
-
-// first we need to check whether the data is correct or not or present in request
-// second check if user is already registered or not
-// encrypt the password
-// insert data into database
-
-try 
-{
 
 if (
     isset(
     $_POST['email'],
     $_POST['password'],
     $_POST['full_name']
-    )
+)
 ) {
+
+
 
 
     $email = $_POST['email'];
@@ -68,6 +62,8 @@ if (
             "message" => "Failed to register (query error)"
         ]);
         die();
+
+
     }
 
     echo json_encode([
@@ -83,6 +79,3 @@ if (
     ]);
     die();
 }
-
-}catch(Exception $e)
-{}
